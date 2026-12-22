@@ -1,0 +1,42 @@
+<!--
+  Name: Ali Haider
+  Reg No: 2603458
+  Date: 15-12-2026
+  Description: Lab 13 Task 4 - Tech Store shopping cart saved in localStorage
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Store - Cart (Ali Haider)</title>
+  <link rel="stylesheet" href="lab13.css">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Tech Store – Ali Haider</h1>
+    <div>Cart <span class="badge" id="badge">0</span></div>
+  </header>
+
+  <div class="layout">
+    <section id="products"></section>
+
+    <aside class="cart-box">
+      <h2 style="margin-top:0">Your Cart</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Qty</th><th>Amount</th><th></th></tr></thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <p class="empty" id="emptyMsg">Your cart is empty.</p>
+      <div class="total" id="total">Total: Rs. 0</div>
+      <button class="btn" id="checkoutBtn">Checkout</button>
+      <button class="btn grey" id="emptyBtn">Empty cart</button>
+    </aside>
+  </div>
+
+  <!-- products.js must load BEFORE cart.js because cart.js uses the products array -->
+  <script src="product.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!--
+  Name: Ali Haider
+  Reg No: 2603458
+  Date: 15-12-2026
+  Description: Lab 13 Task 3 - To-do list saved in localStorage as JSON
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Haider - To-Do List</title>
+  <link rel="stylesheet" href="lab13.css">
+  <style>
+    .row { display: flex; gap: 8px; }
+    ul { list-style: none; padding: 0; margin: 15px 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px; border-bottom: 1px solid #ddd; cursor: pointer; }
+    li.done span { text-decoration: line-through; color: #888; }
+    li .btn { padding: 3px 10px; }
+  </style>
+</head>
+<body>
+  <header class="top"><h1>Ali Haider – Task 3: To-Do List</h1></header>
+
+  <div class="card">
+    <div class="row">
+      <input id="taskInput" placeholder="New task">
+      <button id="addBtn" class="btn" style="width:80px">Add</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="remaining"></p>
+    <button id="clearBtn" class="btn">Clear completed</button>
+  </div>
+
+  <script>
+    // Step 1: load saved tasks (or an empty array the first time)
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    const list = document.getElementById("list");
+
+    // saves the array as JSON text
+    function save() { localStorage.setItem("tasks", JSON.stringify(tasks)); }
+
+    // Step 2: clears the list and draws one <li> per task
+    function render() {
+      list.innerHTML = "";                       // only empties; no user text is inserted this way
+      tasks.forEach(function (t, i) {
+        const li = document.createElement("li");
+        if (t.done) li.classList.add("done");
+
+        const span = document.createElement("span");
+        span.textContent = t.text;               // safe output
+
+        const del = document.createElement("button");
+        del.className = "btn red";
+        del.textContent = "✕";
+
+        // Step 3: clicking the row toggles done
+        li.addEventListener("click", function () {
+          tasks[i].done = !tasks[i].done;
+          save(); render();
+        });
+        // the ✕ removes the task; stopPropagation stops the row's click from also firing
+        del.addEventListener("click", function (e) {
+          e.stopPropagation();
+          tasks.splice(i, 1);
+          save(); render();
+        });
+
+        li.append(span, del);
+        list.appendChild(li);
+      });
+
+      // Step 5: "X of Y tasks remaining" using filter
+      const left = tasks.filter(t => !t.done).length;
+      document.getElementById("remaining").textContent = left + " of " + tasks.length + " tasks remaining";
+    }
+
+    // Step 4: add a task (ignore empty text)
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const text = input.value.trim();
+      if (text === "") return;
+      tasks.push({ text: text, done: false });
+      input.value = "";
+      input.focus();
+      save(); render();
+    }
+    document.getElementById("addBtn").addEventListener("click", addTask);
+    document.getElementById("taskInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") addTask();
+    });
+
+    // Step 5: remove all finished tasks
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      tasks = tasks.filter(t => !t.done);
+      save(); render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

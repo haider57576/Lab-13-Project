@@ -1,0 +1,123 @@
+<!--
+  Name: Ali Haider
+  Reg No: 2603458
+  Date: 15-12-2026
+  Description: Lab 13 Task 2 - Sign-up form with JavaScript validation (regex) and live password strength meter
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Haider - Sign Up (JS)</title>
+  <link rel="stylesheet" href="lab13.css">
+  <style>
+    .pwrow { display: flex; gap: 8px; align-items: center; }
+    .pwrow label { margin: 12px 0 0; }
+    #bar-wrap { background: #ddd; height: 8px; border-radius: 4px; margin-top: 6px; }
+    #bar { height: 8px; width: 0; border-radius: 4px; transition: width .3s, background .3s; }
+    #strengthText { font-size: 13px; margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <header class="top"><h1>Ali Haider – Task 2: Sign Up</h1></header>
+
+  <div class="card">
+    <form id="signupForm" novalidate>
+      <label for="fname">Full name</label>
+      <input id="fname" type="text">
+      <div class="error" id="fnameErr"></div>
+
+      <label for="email">Email</label>
+      <input id="email" type="text">
+      <div class="error" id="emailErr"></div>
+
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" placeholder="03001234567">
+      <div class="error" id="phoneErr"></div>
+
+      <div class="pwrow">
+        <label for="pwd">Password</label>
+        <button type="button" id="toggle" class="btn" style="padding:4px 10px;margin-top:12px">Show</button>
+      </div>
+      <input id="pwd" type="password">
+      <div id="bar-wrap"><div id="bar"></div></div>
+      <p id="strengthText">Strength: –</p>
+      <div class="error" id="pwdErr"></div>
+
+      <label for="pwd2">Confirm password</label>
+      <input id="pwd2" type="password">
+      <div class="error" id="pwd2Err"></div>
+
+      <br><button type="submit" class="btn">Create account</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // Step 2: score a password - 1 point for each rule (max 4)
+    function score(p) {
+      let s = 0;
+      if (p.length >= 8) s++;                          // length
+      if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;     // upper AND lower case
+      if (/[0-9]/.test(p)) s++;                        // a digit
+      if (/[^A-Za-z0-9]/.test(p)) s++;                 // a symbol
+      return s;
+    }
+    const labels = ["Very weak", "Weak", "Fair", "Good", "Strong"];
+    const colours = ["#c0392b", "#e67e22", "#f4b400", "#7cb342", "#2e8b57"];
+
+    // live meter: "input" fires on every key press
+    document.getElementById("pwd").addEventListener("input", function (e) {
+      const s = score(e.target.value);
+      const bar = document.getElementById("bar");
+      bar.style.width = (s * 25) + "%";
+      bar.style.background = colours[s];
+      document.getElementById("strengthText").textContent = "Strength: " + labels[s];
+    });
+
+    // Step 3: Show / Hide the password
+    document.getElementById("toggle").addEventListener("click", function () {
+      const pwd = document.getElementById("pwd");
+      const hidden = pwd.type === "password";
+      pwd.type = hidden ? "text" : "password";
+      this.textContent = hidden ? "Hide" : "Show";
+    });
+
+    // shows or clears the error of one field and colours its border
+    function check(id, ok, msg) {
+      document.getElementById(id + "Err").textContent = ok ? "" : msg;
+      const input = document.getElementById(id);
+      input.classList.toggle("bad", !ok);
+      input.classList.toggle("good", ok);
+      return ok;
+    }
+
+    // Step 4: validate everything on submit
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("fname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const pwd = document.getElementById("pwd").value;
+      const pwd2 = document.getElementById("pwd2").value;
+
+      let ok = check("fname", /^[A-Za-z ]{3,}$/.test(name), "Letters only, at least 3");
+      ok = check("email", /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email), "Invalid email") && ok;
+      ok = check("phone", /^03[0-9]{9}$/.test(phone), "11 digits starting with 03") && ok;
+      ok = check("pwd", score(pwd) >= 3, "Password is too weak") && ok;
+      ok = check("pwd2", pwd2 !== "" && pwd === pwd2, "Passwords do not match") && ok;
+
+      const result = document.getElementById("result");
+      result.innerHTML = "";                       // clear old message (our own fixed HTML: empty)
+      if (ok) {
+        // Step 5: build the message with createElement + textContent (safe from XSS)
+        const msg = document.createElement("div");
+        msg.className = "notice";
+        msg.textContent = "Account created for " + name + ".";
+        result.appendChild(msg);
+      }
+    });
+  </script>
+</body>
+</html>

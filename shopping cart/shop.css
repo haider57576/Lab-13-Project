@@ -1,0 +1,15 @@
+/* shop.css - styles for shop.html (Task 4) */
+.layout { display: flex; gap: 20px; max-width: 1100px; margin: 20px auto; padding: 0 15px; flex-wrap: wrap; }
+#products { flex: 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; min-width: 300px; }
+.product { background: #fff; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.product img { width: 100%; border-radius: 6px; }
+.product h3 { margin: 10px 0 4px; font-size: 16px; }
+.price { color: #1e7a46; font-weight: bold; margin: 4px 0 10px; }
+.cart-box { flex: 2; background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 6px rgba(0,0,0,.12); align-self: flex-start; min-width: 300px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #eee; }
+.qty button { width: 24px; height: 24px; border: none; background: #1f4e79; color: #fff; border-radius: 4px; cursor: pointer; }
+.qty span { display: inline-block; min-width: 22px; text-align: center; }
+.badge { background: #f4b400; color: #000; border-radius: 12px; padding: 2px 9px; font-weight: bold; margin-left: 4px; }
+.total { font-size: 18px; font-weight: bold; margin: 14px 0; }
+.empty { color: #777; }
