@@ -28,3 +28,21 @@ body.dark .clock { color: #4a90d9; }
 body {
     font-family: Arial, sans-serif;
 }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    background-color: #222;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    background-color: #555;
+    border-radius: 5px;
+}
