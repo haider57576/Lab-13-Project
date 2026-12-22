@@ -11,7 +11,7 @@ Project: ICT Lab Project
 |---|---|---|
 | Ali Haider | 2603458 | Dashboard |
 | Jehandad khan | 2603442 | Shopping Cart |
-| Abdullah Gul | 2603386 | Website Design |
+| Romaisa Zain | 2603424 | Website Design |
 
 ## Project Features
 
