@@ -1,0 +1,76 @@
+<!--
+  Name: Ali Haider
+  Reg No: 2603458
+  Date: 15-12-2026
+  Description: Lab 13 Task 1 - Dashboard with dark mode (saved in localStorage), live clock and days left in the year
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Haider - Dashboard</title>
+  <link rel="stylesheet" href="lab13.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Welcome to My Dashboard</h1>
+    <h1>Ali Haider – Task 1</h1>
+    <button id="themeBtn" class="btn">🌙 Dark mode</button>
+  </header>
+
+  <div class="card">
+    <h2 id="greeting"></h2>
+    <div class="clock" id="clock"></div>
+    <p id="date"></p>
+    <p>Days left in <span id="year"></span>: <b id="daysLeft"></b></p>
+  </div>
+
+  <script>
+    const USER_NAME = "Ali Haider";           // change to your first name
+    const body = document.body;
+    const themeBtn = document.getElementById("themeBtn");
+
+    // Step 2-3: apply a theme and update the button text to match
+    function applyTheme(isDark) {
+      body.classList.toggle("dark", isDark);              // force add/remove
+      themeBtn.textContent = isDark ? "☀ Light mode" : "🌙 Dark mode";
+    }
+
+    // Step 3: read the saved theme when the page opens
+    applyTheme(localStorage.getItem("theme") === "dark");
+
+    // Step 2: on click flip the theme and save the choice
+    themeBtn.addEventListener("click", function () {
+      const nowDark = !body.classList.contains("dark");
+      applyTheme(nowDark);
+      localStorage.setItem("theme", nowDark ? "dark" : "light");
+    });
+
+    // pads a number to 2 digits: 7 -> "07"
+    const two = (n) => String(n).padStart(2, "0");
+
+    // Step 4: runs every second - greeting, time, date, days left
+    function tick() {
+      const now = new Date();
+      const h = now.getHours();
+      let greet = "Good evening";
+      if (h < 12) greet = "Good morning";
+      else if (h < 17) greet = "Good afternoon";
+      document.getElementById("greeting").textContent = greet + ", " + USER_NAME + "!";
+
+      document.getElementById("clock").textContent =
+        two(h) + ":" + two(now.getMinutes()) + ":" + two(now.getSeconds());
+      document.getElementById("date").textContent = now.toDateString();
+
+      // Step 5: days until 31 December (difference in ms / 86,400,000)
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const endOfYear = new Date(now.getFullYear(), 11, 31);
+      document.getElementById("year").textContent = now.getFullYear();
+      document.getElementById("daysLeft").textContent = Math.round((endOfYear - today) / 86400000);
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
