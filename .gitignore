@@ -1,0 +1,8 @@
+# Ignore private files
+notes-private.txt
+
+# Ignore log files
+*.log
+
+# Ignore ZIP backup
+lab 13.zip
