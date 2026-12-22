@@ -23,3 +23,8 @@ body.dark .card { background: #262626; color: #eee; box-shadow: none; }
 body.dark .btn { background: #2e75b6; }
 body.dark input, body.dark select { background: #333; color: #eee; border-color: #555; }
 body.dark .clock { color: #4a90d9; }
+/* Improved website appearance */
+
+body {
+    font-family: Arial, sans-serif;
+}
